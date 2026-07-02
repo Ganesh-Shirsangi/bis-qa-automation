@@ -1,0 +1,140 @@
+---
+timestamp: 2026-06-30T13:15:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Took help understanding the assignment requirements and deliverables
+  from TASKS.md and PRODUCT.md, and getting the local environment set up
+  (Docker stack, Java/Maven/Eclipse project structure) to begin testing.
+---
+
+---
+timestamp: 2026-06-30T13:45:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Discussed initial exploratory testing approach for the bond creation
+  flow - uploading a valid bond CSV via SFTP and confirming it surfaces
+  correctly through the API, and separately testing the provided malformed
+  CSV fixture to check file-level rejection behavior per the spec.
+---
+
+---
+timestamp: 2026-06-30T14:10:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Discussed an observation from the bond upload response (couponRate
+  returned in scientific notation) and how to log it as a defect with
+  proper reproduction steps and evidence.
+---
+
+---
+timestamp: 2026-06-30T14:20:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Discussed how to verify whether the coupon-rate representation issue was
+  a real calculation defect or just a display/serialization concern, by
+  driving a bond through allocation and checking the actual paid coupon
+  amount against the spec's worked example.
+---
+
+---
+timestamp: 2026-06-30T14:30:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Discussed realistic scope for the remaining test scenarios given the
+  assignment's 2-6 hour effort guidance, and prioritized a list of
+  additional positive/negative/edge-case scenarios from a business-risk
+  perspective for a financial system.
+---
+
+---
+timestamp: 2026-06-30T14:45:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Worked through the oversubscription/proportional allocation scenario,
+  recreating the spec's worked example with three investors and an
+  oversubscribed bond, and discussed the resulting discrepancy found in
+  the allocation math.
+---
+
+---
+timestamp: 2026-06-30T15:00:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Worked through subscription rule scenarios: duplicate subscription by
+  the same investor, and subscriptions attempted outside the book window
+  (before open, after close), discussing expected vs. actual behavior for
+  each.
+---
+
+---
+timestamp: 2026-06-30T15:25:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Worked through invalid subscription quantity scenarios (zero, negative,
+  fractional) and discussed the business risk of each reaching the
+  allocation engine unvalidated.
+---
+
+---
+timestamp: 2026-06-30T15:35:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Worked through the duplicate filename re-upload scenario and discussed
+  the operational risk of a file being accidentally re-dropped onto the
+  SFTP server.
+---
+
+---
+timestamp: 2026-06-30T15:50:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Worked through the weekend coupon-skipping scenario. Discussed and
+  corrected a test-isolation issue (business date and database are shared
+  across the whole test run, so coupon history needed to be filtered per
+  bond) before confirming the underlying defect was genuine.
+---
+
+---
+timestamp: 2026-06-30T16:20:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Worked through the maturity payout scenario, confirming correct
+  principal calculation, bond status transition, and that coupon payments
+  correctly stop after maturity.
+---
+
+---
+timestamp: 2026-06-30T16:40:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Took help structuring and drafting the required documentation:
+  test-plan.md (strategy, scope, trade-offs), test-cases.md (case-by-case
+  scenarios with expected vs. actual outcomes), and defects.md
+  (consolidated, severity-ordered defect log with reproduction steps and
+  business impact for each finding).
+---
+
+---
+timestamp: 2026-06-30T17:15:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Took help drafting README.md covering setup steps and architecture
+  decisions for the test suite, and this ai-prompt.log summarizing AI
+  usage across the assignment.
+---
+
+---
+timestamp: 2026-06-30T17:25:00Z
+model: Claude Sonnet 4.6
+prompt: |
+  Discussed security concern around hardcoded credentials in TestConfig.java
+  (SFTP username/password, DB credentials) and the best approach to handle
+  this in the context of a local test environment submission. Discussed
+  options including environment variables, .env files with .gitignore, and
+  Maven -D property overrides at runtime. Agreed that for this assignment
+  the pragmatic approach is to keep the System.getProperty fallback already
+  in place, add a code comment acknowledging the issue, and note it in
+  README.md — demonstrating awareness of the security concern without
+  over-engineering a secrets solution for a deliberately local evaluation
+  environment.
+---
